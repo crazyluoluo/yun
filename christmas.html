@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, shrink-to-fit=no" />
+  <title>圣诞快乐 | 许云蔚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2043, #2c5364);
+      color: #fff;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      text-align: center;
+      position: relative;
+    }
+
+    /* 星星背景 */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image: 
+        radial-gradient(2px 2px at 20px 30px, #fff, #fff),
+        radial-gradient(2px 2px at 50px 100px, #fff, #fff),
+        radial-gradient(1px 1px at 100px 50px, #ddd, #ddd),
+        radial-gradient(1px 1px at 200px 150px, #fff, #fff),
+        radial-gradient(1px 1px at 300px 80px, #eee, #eee);
+      background-size: 300px 300px;
+      opacity: 0.7;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* 雪花样式 */
+    .snowflake {
+      position: absolute;
+      top: -10%;
+      z-index: 2;
+      color: #fff;
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.9;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10%); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+
+    /* 漂浮装饰图标（最顶层） */
+    .float-icon {
+      position: absolute;
+      z-index: 99;
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.7;
+      animation: float ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    /* 圣诞老人与麋鹿 */
+    .santa-container {
+      position: absolute;
+      top: 15%;
+      left: -300px;
+      z-index: 3;
+      font-size: 3.5em;
+      white-space: nowrap;
+      animation: flyAcross 20s linear infinite;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      animation-delay: 2s;
+      animation-fill-mode: forwards;
+    }
+
+    @keyframes flyAcross {
+      0% { left: -300px; opacity: 0; transform: translateY(0); }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { left: 100vw; opacity: 0; transform: translateY(-15px); }
+    }
+
+    /* 主内容容器 */
+    .container {
+      position: relative;
+      z-index: 4;
+      padding: 25px 20px;
+      max-width: 380px;
+      width: 90vw;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      border: 2px dashed #ffb6c1;
+      color: #fff;
+      line-height: 1.6;
+      animation: popIn 1s ease-out;
+      margin-top: 60px;
+      margin-bottom: 60px; /* 增加底部间距，避免被按钮遮挡 */
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      70% { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.2em;
+      margin-bottom: 15px;
+      color: #ff6b99;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    p {
+      font-size: 1.05em;
+      margin: 8px 0;
+      padding: 0 5px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .name {
+      color: #ffd700;
+      font-weight: bold;
+    }
+
+    .emoji {
+      font-size: 1.3em;
+      margin: 0 4px;
+    }
+
+    .tree {
+      font-size: 2.2em;
+      margin: 18px 0;
+      user-select: none;
+      letter-spacing: 8px;
+    }
+
+    /* 播放按钮容器（固定在底部，小尺寸） */
+    .music-controls {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .play-btn {
+      padding: 10px 18px;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 24px;
+      font-size: 1em; /* 缩小字号 */
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 105, 180, 0.5);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .play-btn:hover,
+    .play-btn:active {
+      background: #ff5aa7;
+      transform: scale(1.03);
+    }
+
+    .play-btn span {
+      font-size: 0.95em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 背景音乐 -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="https://music.163.com/song/media/outer/url?id=22770940.mp3" type="audio/mpeg">
+    您的浏览器不支持音频。
+  </audio>
+
+  <!-- 圣诞老人与麋鹿 -->
+  <div class="santa-container" id="santa">
+    🎅‍♂️🦌📦🎄
+  </div>
+
+  <!-- 顶层浮动装饰图标 -->
+  <script>
+    const icons = ['✨', '🌟', '🎁', '🎈', '🎀', '🦌', '🎅‍♀️', '🎄', '🥛', '🎀'];
+    
+    for (let i = 0; i < 8; i++) {
+      setTimeout(() => {
+        const icon = document.createElement('div');
+        icon.classList.add('float-icon');
+        icon.textContent = icons[Math.floor(Math.random() * icons.length)];
+        
+        icon.style.left = Math.random() * 100 + 'vw';
+        icon.style.top = Math.random() * 80 + 'vh';
+        
+        const size = Math.random() * 20 + 20;
+        icon.style.fontSize = size + 'px';
+        
+        const duration = Math.random() * 4 + 3;
+        icon.style.animationDuration = duration + 's';
+        
+        document.body.appendChild(icon);
+      }, i * 600);
+    }
+  </script>
+
+  <!-- 主内容 -->
+  <div class="container">
+    <h1>圣诞来啦～ 🎉</h1>
+    <p>嘿，<span class="name">许云蔚</span>小仙女～</p>
+    <p>圣诞老人刚刚从你家屋顶飞过，</p>
+    <p>说要把“<span style="color:#ffd700">可爱暴击</span>”送给你！</p>
+    <p>他问我：<br>
+      “她想要什么礼物？”<br>
+      我说：<br>
+      “让她每天都有 <span class="emoji">🥤</span> 奶茶自由，<br>
+      <span class="emoji">📱</span> 幸福快乐一整天，<br>
+      <span class="emoji">✨</span> 好运多到收不完！”
+    </p>
+    <p>他哈哈大笑：<br>
+      “如你所愿，<strong style="color:#ff6b99">必须安排！</strong>”</p>
+    <div class="tree">
+      🎄 ✨ 🎁
+    </div>
+  </div>
+
+  <!-- 播放按钮（无状态提示） -->
+  <div class="music-controls">
+    <button class="play-btn" id="playButton">
+      🎵 <span>播放音乐</span>
+    </button>
+  </div>
+
+  <!-- 雪花生成脚本 -->
+  <script>
+    function createSnowflake() {
+      const flake = document.createElement('div');
+      flake.classList.add('snowflake');
+      flake.textContent = Math.random() > 0.5 ? '❄' : '❅';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = Math.random() * 20 + 12 + 'px';
+      flake.style.opacity = Math.random() * 0.8 + 0.2;
+      const duration = Math.random() * 7 + 8;
+      flake.style.animationDuration = duration + 's';
+      document.body.appendChild(flake);
+      setTimeout(() => flake.remove(), duration * 1000);
+    }
+
+    // 页面加载后生成雪花
+    window.addEventListener('load', () => {
+      setInterval(createSnowflake, 300);
+      for (let i = 0; i < 10; i++) {
+        setTimeout(createSnowflake, i * 200);
+      }
+    });
+
+    // 音乐播放控制（无提示文字）
+    const audio = document.getElementById('bgMusic');
+    const playButton = document.getElementById('playButton');
+
+    playButton.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.volume = 0.4;
+        audio.play().then(() => {
+          playButton.innerHTML = '⏸️ <span>暂停音乐</span>';
+        }).catch(err => {
+          console.error('播放失败:', err);
+        });
+      } else {
+        audio.pause();
+        playButton.innerHTML = '🎵 <span>播放音乐</span>';
+      }
+    });
+  </script>
+</body>
+</html>
